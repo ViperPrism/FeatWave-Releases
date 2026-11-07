@@ -2,7 +2,7 @@
 
 **One chat bot for Twitch, Kick, YouTube and Velora.tv.** See every chat in one place, show alerts and chat on stream, run points with a store and chat games, giveaways with a spinning wheel and polls, block spam bots, take song requests and clips, read messages aloud, and control it all from a Stream Deck or your phone. One app on your PC does it all.
 
-> 🧪 **FeatWave is in early testing.** Things may break - that's what testing is for! Please report anything odd (see [Reporting problems](#-reporting-problems)).
+> 🎉 **FeatWave is out of beta!** Free, and it runs on your own PC. Something not right? Please tell us (see [Reporting problems](#-reporting-problems)).
 >
 > 💬 **Join the FeatWave Discord:** https://discord.gg/3GGn86kH4H - help, update news, and bug reports.
 
@@ -57,11 +57,15 @@ Your keys and logins are saved **only on your PC**. FeatWave never sends them an
 | **Stream info**: change your title and category on all at once (or different on each) | ✅ | ✅ | ✅ (while live) | ✅ |
 | **Viewer list**: grouped by streamer, mods, VIPs, subs and viewers | ✅ | ✅ * | - | - |
 | Click a name: **viewer card**, delete / timeout / ban | ✅ | ✅ | ✅ | ✅ |
-| **Moderation filters**: banned words/phrases (sees through tricks), bot-spam list, link blocking with `!permit`, undo | ✅ | ✅ | ✅ | ✅ |
-| **Giveaways** (`!join`, spinning wheel on stream) and **polls** | ✅ | ✅ | ✅ | ✅ |
+| **Make / remove mods and VIPs** (click a name, or `/mod name` in FeatWave's chat box) | ✅ | - | ✅ (mods) | - |
+| **Moderation filters**: banned words/phrases (sees through tricks), bot-spam list, link blocking with `!permit`, caps / symbol / emote / repeat / long-message spam, undo | ✅ | ✅ | ✅ | ✅ |
+| **Giveaways** (`!join`, spinning wheel on stream), **polls**, **predictions** with points (`!bet 1 500`) and a **viewer queue** (`!queue`) | ✅ | ✅ | ✅ | ✅ |
+| **Goal bars** (followers, subs, bits, Kicks, Volts, Super Chats) and **"Latest follower / sub" labels** for OBS | ✅ | ✅ | ✅ | ✅ |
+| ✨ First-time chatters marked in the Dashboard (and optionally welcomed) | ✅ | ✅ | ✅ | ✅ |
+| **Ad warning**: countdown + Snooze before Twitch ads | ✅ | - | - | - |
 | Timers, shoutouts (`!so @name`), counters (`!death`), quotes (`!quote`) | ✅ | ✅ | ✅ | ✅ |
 | **Chat on stream**: every chat together in one OBS box | ✅ | ✅ | ✅ | ✅ |
-| **Stream summary**, end-of-stream **credits roll**, **Discord going-live posts** | ✅ | ✅ | ✅ | ✅ |
+| **Stream summary**, end-of-stream **credits roll** (your colors, font and messages), **Discord going-live posts** | ✅ | ✅ | ✅ | ✅ |
 
 **Also:** hotkeys, Stream Deck and a **phone remote** (big buttons and a chat box on your phone); **viewer cards** with points, watch time, messages and your private notes; **import commands and timers** from StreamElements or Mix It Up; text size (Ctrl + / Ctrl -); backup and restore of your whole setup.
 
@@ -87,11 +91,15 @@ FeatWave has to be open for alerts to show.
 
 | What | Address | Where in FeatWave |
 |---|---|---|
-| Both chats on stream | `http://localhost:8790/chat` | Alerts |
+| Every chat on stream | `http://localhost:8790/chat` | Alerts |
 | Giveaway / wheel of names | `http://localhost:8790/wheel` | Giveaways & Polls |
 | Poll | `http://localhost:8790/poll` | Giveaways & Polls |
 | Points leaderboard | `http://localhost:8790/leaderboard` | Points |
 | Credits roll | `http://localhost:8790/credits` | Stream Summary |
+| Goal bars (one each, or all together) | Copy link on each goal | Goals & Labels |
+| "Latest follower / sub / ..." labels | Copy link on each label | Goals & Labels |
+| Viewer queue | `http://localhost:8790/queue` | Giveaways & Polls → Queue |
+| Prediction | `http://localhost:8790/prediction` | Giveaways & Polls → Predictions |
 | Now playing | `http://localhost:8790/nowplaying` | Song Requests |
 
 ---
@@ -111,7 +119,7 @@ On FeatWave's **Hotkeys & Stream Deck** page, click **Copy link** next to any co
 - Spotify song requests need Spotify Premium (Spotify's rule). YouTube song requests are free; typing song names (instead of links) needs a free YouTube API key.
 - First-chat sounds play on a viewer's first message - Kick doesn't tell apps when someone just opens your stream.
 - Kick doesn't share its badge pictures, so FeatWave draws simple ones. You can pick your own in **Settings**.
-- Updated from an older version? **Log in to Twitch once more** (Connections page). New features like `!clip` and Hype Train alerts need new Twitch permissions.
+- Updated from an older version? **Log in to Twitch once more** (Connections page). New features like `!clip`, Hype Train alerts, mods/VIPs and the ad warning need new Twitch permissions.
 - **YouTube:** each Google app gets a free daily allowance from YouTube. FeatWave uses it sparingly and warns in the Log if you get close. If it runs out, YouTube chat pauses until midnight Pacific time. YouTube doesn't tell apps about new subscribers or raids in real time, and its chat messages are 200 characters max (FeatWave splits longer replies).
 - **YouTube login every 7 days?** Set your Google app to **In production** (the YouTube key guide shows where).
 - **Velora:** making or editing Velora channel point rewards inside FeatWave, Velora emotes as pictures and a Velora viewer list aren't possible yet.
